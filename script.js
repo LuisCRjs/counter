@@ -22,18 +22,21 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app)
-const countRef = ref(db, 'count')
 
-console.log('conectado: ', countRef.toString());
+function createCounter(name, route){
+    const countRef = ref(db, route);
+    const output = document.querySelector(`#count-${name}`);
+    const btn = document.querySelector(`#btn-${name}`);
 
-const output = document.querySelector('#count');
-const btn = document.querySelector('#btn');
+    onValue(countRef, (snapshot) => {
+        const count = snapshot.val() || 0;
+        output.textContent = count;
+    });
 
-onValue(countRef, (snapshot) => {
-    const count = snapshot.val() || 0;
-    output.textContent = count;
-})
+    btn.addEventListener('click', () => {
+        set(countRef, increment(1));
+    });   
+}
 
-btn.addEventListener('click', () => {
-    set(countRef, increment(1))
-})
+createCounter('regina', 'count');
+createCounter('valentina', 'countValentina' )
