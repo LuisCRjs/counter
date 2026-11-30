@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js"
-import {getDatabase, ref} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js"
+import {getDatabase, ref, onValue, set, increment} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js"
 const firebaseConfig = {
 
   apiKey: "AIzaSyC9HjcPEOoefulfpPemJROvoafFHP01DoA",
@@ -29,11 +29,11 @@ console.log('conectado: ', countRef.toString());
 const output = document.querySelector('#count');
 const btn = document.querySelector('#btn');
 
-let count = Number(localStorage.getItem('count')) || 0;
-output.textContent = count;
+onValue(countRef, (snapshot) => {
+    const count = snapshot.val() || 0;
+    output.textContent = count;
+})
 
 btn.addEventListener('click', () => {
-    count++;
-    output.textContent = count;
-    localStorage.setItem('count', count);
-});
+    set(countRef, increment(1))
+})
