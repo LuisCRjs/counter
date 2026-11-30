@@ -5,102 +5,67 @@
     box-sizing: border-box;
 }
 
-/* Fondo de la página: las tarjetas van lado a lado
-   y se apilan solas si la pantalla es angosta */
+/* Fondo de la página y centrado de la tarjeta */
 body {
     min-height: 100vh;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: center;
-    gap: 2rem;
-    padding: 1.5rem;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
     font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
-    background: linear-gradient(135deg, #1e1b4b, #4c1d95, #831843);
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb, #fbc2eb);
+    gap: 2rem;
+    align-content: center;
 }
 
-/* La tarjeta */
+/* La tarjeta blanca */
 .display {
-    /* Cada tarjeta define su color; así se cambia en un solo lugar */
-    --color: #7c3aed;
-    --sombra: #5b21b6;
-
     width: 100%;
-    max-width: 320px;
+    max-width: 380px;
     display: grid;
     justify-items: center;
-    gap: 1rem;
-    padding: 2rem 1.5rem 2.5rem;
+    gap: 1.5rem;
+    padding: 2.5rem 1.5rem;
     background-color: white;
-    border-top: 0.6rem solid var(--color);
     border-radius: 1.5rem;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s;
-}
-
-/* La segunda tarjeta usa otro color */
-.display:nth-of-type(2) {
-    --color: #db2777;
-    --sombra: #9d174d;
-}
-
-/* La tarjeta se levanta un poco al pasar el mouse */
-.display:hover {
-    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(50, 60, 120, 0.2);
 }
 
 /* Título */
 h1 {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     letter-spacing: 0.3rem;
-    color: #6b7280;
+    color: #555a7a;
 }
 
-/* Contiene el número y el botón */
-.counter {
-    display: grid;
-    justify-items: center;
-    gap: 1.5rem;
-}
-
-/* El número dentro de un círculo */
+/* El número */
 .counter output {
-    display: grid;
-    place-items: center;
-    width: 11rem;
-    height: 11rem;
-    border: 0.5rem solid var(--color);
-    border-radius: 50%;
-    font-size: 4.5rem;
+    font-size: 6rem;
     font-weight: bold;
-    color: var(--color);
+    color: #4f46e5;
 }
 
 /* El botón */
 button {
-    padding: 1rem 2.5rem;
+    padding: 1rem 3rem;
     font-family: inherit;
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     font-weight: bold;
-    letter-spacing: 0.1rem;
     color: white;
-    background-color: var(--color);
+    background-color: #4f46e5;
     border: none;
     border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 6px 0 var(--sombra);
-    transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
-    /* Evita el zoom al tocar dos veces rápido en el celular */
-    touch-action: manipulation;
+    box-shadow: 0 6px 0 #3730a3;
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
 /* Cuando pasas el mouse por encima */
 button:hover {
-    filter: brightness(1.15);
+    background-color: #6366f1;
 }
 
 /* Cuando lo presionas: baja como un botón real */
 button:active {
     transform: translateY(6px);
-    box-shadow: 0 0 0 var(--sombra);
+    box-shadow: 0 0 0 #3730a3;
 }
